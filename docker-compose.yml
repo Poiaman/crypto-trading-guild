@@ -1,0 +1,60 @@
+# Um servico por trader (cada um com carteira de mentira e banco proprio).
+# O servico "freqtrade" so existe para rodar comandos: docker compose run --rm -T freqtrade <cmd>
+x-ft: &ft
+  image: freqtradeorg/freqtrade:stable
+  restart: unless-stopped
+  volumes:
+    - ./user_data:/freqtrade/user_data
+
+services:
+  freqtrade:
+    <<: *ft
+    container_name: freqtrade-cli
+    profiles: ["cli"]
+    restart: "no"
+
+  conservador:
+    <<: *ft
+    container_name: trader-conservador
+    # FreqUI deste trader: http://localhost:8081
+    ports:
+      - "8081:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/dt-conservador.log
+      --db-url sqlite:////freqtrade/user_data/db/conservador.sqlite
+      --config /freqtrade/user_data/config.json
+      --config /freqtrade/user_data/config-futures.json
+      --config /freqtrade/user_data/bots/dt-conservador.json
+      --config /freqtrade/user_data/config.secrets.json
+      --strategy DtConservadorClima
+
+  moderado:
+    <<: *ft
+    container_name: trader-moderado
+    ports:
+      - "8082:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/dt-moderado.log
+      --db-url sqlite:////freqtrade/user_data/db/moderado.sqlite
+      --config /freqtrade/user_data/config.json
+      --config /freqtrade/user_data/config-futures.json
+      --config /freqtrade/user_data/bots/dt-moderado.json
+      --config /freqtrade/user_data/config.secrets.json
+      --strategy DtModerado
+
+  agressivo:
+    <<: *ft
+    container_name: trader-agressivo
+    ports:
+      - "8083:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/dt-agressivo.log
+      --db-url sqlite:////freqtrade/user_data/db/agressivo.sqlite
+      --config /freqtrade/user_data/config.json
+      --config /freqtrade/user_data/config-futures.json
+      --config /freqtrade/user_data/bots/dt-agressivo.json
+      --config /freqtrade/user_data/config.secrets.json
+      --strategy DtAgressivoClima

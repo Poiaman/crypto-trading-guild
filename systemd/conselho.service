@@ -1,0 +1,12 @@
+[Unit]
+Description=Conselho de domingo da Guilda (agentes propoem 1 mudanca, exame automatico)
+After=docker.service network-online.target
+
+[Service]
+EnvironmentFile=-/opt/crypto-bot/juiz/.env
+Type=oneshot
+Nice=10
+ExecStart=/usr/bin/python3 /opt/crypto-bot/conselho/conselho.py
+StandardOutput=append:/opt/crypto-bot/conselho/conselho.log
+StandardError=append:/opt/crypto-bot/conselho/conselho.log
+TimeoutStartSec=3h

@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilda dos Traders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120f16;--card:#1e1924;--card2:#28212f;--txt:#f1e9d8;--muted:#a89c8a;--line:#3a3042;--gold:#f2c14e;--hp:#e0524f;--xp:#5fb4ff;--pos:#5fd38d;--neg:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 "Pixelify Sans",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 30px}
+.topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+.topo h1{font-size:1.5rem;margin:0;color:var(--gold);text-shadow:2px 2px 0 #000}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:3px 10px;font-size:.9rem;color:var(--muted)}
+.chip b{color:var(--txt);font-weight:600}
+.topo a{margin-left:auto;color:var(--gold);text-decoration:none;font-weight:600}
+#tempestade{display:none;margin:0 0 10px;padding:8px 12px;border:2px solid #8a3a1e;background:#2a1510;border-radius:4px;color:#f5d2c0}
+.palco{position:relative;background:#0a080c;border:3px solid #3a3042;border-radius:6px;overflow:hidden;box-shadow:0 0 0 3px #000}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer}
+#baloes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.balao{position:absolute;transform:translate(-50%,-100%);background:#f8f0dc;color:#2a1f14;border:2px solid #000;border-radius:4px;
+  padding:2px 8px;font-size:clamp(11px,1.35vw,15px);font-weight:600;white-space:nowrap;box-shadow:2px 2px 0 #0008}
+.balao::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-5px;border:5px solid transparent;border-top-color:#000;border-bottom:0}
+#pop{position:absolute;display:none;width:260px;background:var(--card);color:var(--txt);border:3px solid var(--gold);
+  border-radius:6px;padding:10px 12px;box-shadow:0 8px 24px #000a;font-size:.9rem;z-index:2}
+#pop h3{margin:0 0 2px;font-size:1.1rem;color:var(--gold)}#pop dl{margin:6px 0 0}#pop dl div{display:flex;justify-content:space-between;gap:10px;padding:1px 0}
+#pop dt{color:var(--muted)}#pop dd{margin:0;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}
+.ficha{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px}
+.ficha>div:first-of-type{display:flex;flex-direction:column;gap:3px}
+.ficha canvas{width:64px;height:64px;background:var(--card2);border-radius:4px;cursor:default}
+.ficha h3{margin:0;font-size:1.05rem}.ficha h3 small{color:var(--muted);font-weight:400}
+.lvl{color:var(--gold);font-weight:700}
+.barra{height:9px;background:#0006;border:1px solid #000;border-radius:2px;overflow:hidden;position:relative}
+.barra i{display:block;height:100%}
+.rot{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.ficha .info{grid-column:1/-1;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+.ficha .info b{color:var(--txt);font-weight:600}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.diario{grid-column:1/-1;margin-top:8px;max-height:200px;overflow:auto;border:2px solid var(--line);border-radius:4px;background:#0003}
+.diario table{width:100%;border-collapse:collapse;font-size:.8rem}
+.diario th{position:sticky;top:0;z-index:1;background:var(--card2);color:var(--muted);text-align:left;font-weight:600;padding:3px 6px}
+.diario td{padding:3px 6px;border-top:1px solid var(--line);white-space:nowrap}
+.diario .n{text-align:right;font-variant-numeric:tabular-nums}
+.diario tr.aberta td{background:#f2c14e17}
+.diario tr.aberta td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.diario .vz{color:var(--muted);text-align:center;padding:12px 6px;white-space:normal}
+.diario .q{color:var(--muted)}
+.conselho{grid-column:1/-1;margin-top:6px;font-size:.8rem;color:var(--muted);border-left:3px solid #5b4a7a;padding:2px 8px}
+.conselho b{color:var(--txt)}.conselho i{color:var(--gold)}
+.diario-tit{grid-column:1/-1;display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:8px}
+footer{color:var(--muted);font-size:.82rem;margin-top:12px}
+.boletim{margin-top:12px;background:var(--card);border:2px solid #5b4a7a;border-radius:6px;padding:10px 14px}
+.boletim h2{margin:0 0 4px;font-size:1.05rem;color:#c9a8ff;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.boletim h2 small{color:var(--muted);font-weight:400;font-size:.8rem}
+.boletim .prof{font-style:italic;color:var(--gold);margin:2px 0 6px}
+.boletim p{margin:4px 0;font-size:.9rem}
+.boletim ul{margin:6px 0 0;padding-left:18px;font-size:.85rem}.boletim li{margin:2px 0}
+.boletim li small{color:var(--muted)}
+.risco{padding:1px 8px;border-radius:3px;font-size:.8rem;font-weight:700;color:#120f16}
+.risco.baixo{background:var(--pos)}.risco.medio{background:var(--gold)}.risco.alto{background:var(--hp)}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <h1>⚔️ Guilda dos Traders</h1>
+    <span class="chip">BTC <b id="btc">…</b></span>
+    <span class="chip">Comprar e segurar <b id="btcret">…</b></span>
+    <span class="chip">Clima <b id="regime">…</b></span>
+    <span class="chip">Atualizado <b id="atual">…</b></span>
+    <a href="painel.html">📜 livro de contas</a>
+  </div>
+  <div id="tempestade">🔥 <b>A dungeon está em chamas (Caos): o portão está fechado para o Anão e o Mago.</b> O BTC está agitado demais (volatilidade entre as 10% maiores do último ano), então eles ficam no castelo até o tempo melhorar. O Elfo não usa o portão e pode sair em missão.</div>
+  <div class="palco">
+    <canvas id="tela" aria-label="Mapa da guilda com os aventureiros"></canvas>
+    <div id="baloes"></div>
+    <div id="pop"></div>
+  </div>
+  <section class="boletim" id="boletim" hidden></section>
+  <div class="grid" id="fichas"></div>
+  <footer>Tudo é simulado (dry-run): nenhuma ordem real é enviada. 🪙 Ouro = patrimônio · ❤️ HP = quanto falta para a pior queda permitida · ⭐ XP vem de missões concluídas e lucro · 🎁 baús = vendas com lucro. Clique num aventureiro para ver a ficha.</footer>
+</main>
+<script>
+"use strict";
+// ---------- mundo ----------
+const RW = 256, RH = 256, COR = 48, NCOL = 4, W = RW * NCOL, H = RH * 2 + COR, X_DG = RW * 3;
+const tela = document.getElementById("tela"), g = tela.getContext("2d");
+const ESC = 2; tela.width = W * ESC; tela.height = H * ESC; g.imageSmoothingEnabled = false;
+const CY = RH + COR / 2; // meio do corredor
+const SALAS = {
+  oraculo:     {col: 0, cima: true,  nome: "🔮 Torre do Oráculo"},
+  rei:         {col: 1, cima: true,  nome: "👑 Salão do Rei"},
+  taverna:     {col: 2, cima: true,  nome: "🍺 Taverna"},
+  conservador: {col: 0, cima: false, nome: "🛡️ Arsenal do Anão"},
+  moderado:    {col: 1, cima: false, nome: "🏹 Salão do Elfo"},
+  agressivo:   {col: 2, cima: false, nome: "🔥 Laboratório do Mago"},
+  dg_cima:     {col: 3, cima: true,  nome: "💀 Dungeon · Covil"},
+  dg_baixo:    {col: 3, cima: false, nome: "💀 Dungeon · Cripta"},
+};
+// onde cada aventureiro luta na dungeon (o monstro aparece à direita, a "alcance" pixels)
+const LUTA = {
+  moderado:    {sala: "dg_cima",  p: "luta_moderado",    alcance: 64, tiro: "flecha"},
+  agressivo:   {sala: "dg_cima",  p: "luta_agressivo",   alcance: 64, tiro: "fogo"},
+  conservador: {sala: "dg_baixo", p: "luta_conservador", alcance: 38, tiro: null},
+};
+const MOBS = ["mob_esqueleto", "mob_goblin", "mob_orc", "mob_zumbi"];
+const NOME_MOB = {mob_esqueleto: "esqueleto", mob_goblin: "goblin", mob_orc: "orc", mob_zumbi: "zumbi"};
+const PORTAO_CLIMA = {conservador: true, agressivo: true, moderado: false}; // quem fica em casa no Caos
+// pontos (coordenadas locais da sala, 256x256)
+const PONTOS = {
+  oraculo: {bola: [128, 158], estante: [56, 108], mesa: [62, 200], pulpito: [176, 198], porta: [128, 226]},
+  rei: {trono: [128, 96], mesa: [64, 180], ouro: [72, 112], baus: [176, 200], porta: [128, 226]},
+  taverna: {balcao: [100, 112], mesa1: [78, 160], mesa2: [206, 178], lareira: [66, 214], porta: [128, 226]},
+  conservador: {mesa: [206, 172], bau: [72, 166], armas: [60, 124], centro: [140, 168], porta: [128, 80]},
+  moderado: {mesa: [190, 168], alvo: [44, 124], bau: [56, 152], centro: [128, 190], porta: [128, 80]},
+  agressivo: {caldeirao: [48, 112], mesa: [168, 214], estante: [208, 152], centro: [104, 176], porta: [128, 80]},
+  dg_cima: {luta_moderado: [70, 112], luta_agressivo: [96, 182], porta: [128, 226]},
+  dg_baixo: {luta_conservador: [96, 150], porta: [128, 80]},
+};
+const origem = s => [SALAS[s].col * RW, SALAS[s].cima ? 0 : RH + COR];
+const ponto = (s, p) => { const [ox, oy] = origem(s), [x, y] = PONTOS[s][p]; return {x: ox + x, y: oy + y}; };
+const portaFora = s => ({x: origem(s)[0] + 128, y: CY});
+function salaDe(x, y) {
+  if (y > RH && y < RH + COR) return "corredor";
+  const col = Math.min(NCOL - 1, Math.floor(x / RW)), cima = y <= RH;
+  return Object.keys(SALAS).find(k => SALAS[k].col === col && SALAS[k].cima === cima);
+}
+
+// ---------- imagens ----------
+const IMG = {}, carregarImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+let SPR = {}; // personagem -> {size, dirs:{south:{idle:Image, walk:[Image]}}}
+const CLASSE = {conservador: "anao", moderado: "elfo", agressivo: "mago", cfo: "rei", pesquisador: "oraculo"};
+const TITULO = {anao: "Anão Guerreiro", elfo: "Elfo Arqueiro", mago: "Mago do Fogo", rei: "Rei da Guilda", oraculo: "Oráculo"};
+async function carregarArte() {
+  await Promise.all(Object.keys(SALAS).map(async s => IMG[s] = await carregarImg(`assets/sala-${s}.png`)));
+  const man = await (await fetch("assets/sprites.json")).json();
+  for (const [p, d] of Object.entries(man)) {
+    SPR[p] = {size: d.size, dirs: {}};
+    for (const [dir, v] of Object.entries(d.dirs)) {
+      SPR[p].dirs[dir] = {idle: await carregarImg(v.idle), walk: await Promise.all((v.walk || []).map(carregarImg))};
+    }
+    if (d.ataque) SPR[p].ataque = {size: d.ataque.size, frames: await Promise.all(d.ataque.frames.map(carregarImg))};
+  }
+}
+
+// ---------- estado vindo do Juiz ----------
+let estado = null, anterior = {};
+const fmt = (v, c = 1) => (v >= 0 ? "+" : "") + v.toFixed(c).replace(".", ",");
+const num = (v, c = 2) => v == null ? "?" : v.toLocaleString("pt-BR", {minimumFractionDigits: c, maximumFractionDigits: c});
+const traderInfo = id => estado && estado.traders.find(t => t.id === id);
+
+// regras de RPG (provisórias; depois o Juiz calcula)
+function rpg(t) {
+  const cap = estado.capital_inicial || 1000, lucro = t.patrimonio - cap;
+  const xp = Math.round(t.ganhos * 50 + t.fechadas * 10 + Math.max(0, lucro) * 5);
+  const nivel = 1 + Math.floor(Math.sqrt(xp / 100));
+  const base = 100 * (nivel - 1) ** 2, prox = 100 * nivel ** 2;
+  const hp = Math.max(0, Math.round(100 - (t.queda30 / t.limite) * 100));
+  return {xp, nivel, pct: (xp - base) / (prox - base), base, prox, hp, ouro: t.patrimonio, baus: t.ganhos};
+}
+
+// ---------- personagens ----------
+const agentes = {};
+function novoAgente(id, casa, pontoInicial) {
+  const p = ponto(casa, pontoInicial);
+  agentes[id] = {id, casa, sala: casa, x: p.x, y: p.y, rota: [], dir: "south", passo: 0, balao: null, balaoAte: 0,
+                 proximaIdeia: performance.now() + 1500 + Math.random() * 3000};
+}
+novoAgente("cfo", "rei", "trono");
+novoAgente("pesquisador", "oraculo", "bola");
+
+function irPara(a, sala, p) {
+  const atual = salaDe(a.x, a.y), rota = [];
+  if (atual !== sala) {
+    if (atual !== "corredor") rota.push(ponto(atual, "porta"), portaFora(atual));
+    rota.push(portaFora(sala), ponto(sala, "porta"));
+  }
+  rota.push(ponto(sala, p));
+  a.rota = rota; a.sala = sala;
+}
+const falar = (a, texto, ms = 5000) => { a.balao = texto; a.balaoAte = performance.now() + ms; };
+const sorteia = l => l[Math.floor(Math.random() * l.length)];
+
+const naLuta = a => { const L = LUTA[a.id]; if (!L) return false; const p = ponto(L.sala, L.p);
+  return !a.rota.length && Math.hypot(a.x - p.x, a.y - p.y) < 3; };
+const climaFechado = id => (estado.clima || {}).regime === "caos" && PORTAO_CLIMA[id];
+function ideiaTrader(a) {
+  const t = traderInfo(a.id); if (!t) return;
+  const abertas = t.abertas || [], r = Math.random();
+  const pts = Object.keys(PONTOS[a.casa]).filter(k => k !== "porta");
+  if (!t.ok) { irPara(a, a.casa, "centro"); falar(a, "💤 desmaiado… (bot fora do ar)"); return; }
+  if (abertas.length) {                       // em missão: vai (ou fica) na dungeon
+    const L = LUTA[a.id], o = sorteia(abertas);
+    if (!naLuta(a)) { irPara(a, L.sala, L.p); falar(a, `⚔️ rumo à dungeon: ${o.par}!`, 5000); }
+    else if (r < 0.5) falar(a, `${o.lado === "venda" ? "▼" : "▲"} ${o.par} ${fmt(o.lucro)}%`, 4000);
+    return;
+  }
+  if (a.sala.startsWith("dg_")) { irPara(a, a.casa, "mesa"); falar(a, "🏰 missão encerrada, de volta ao castelo", 5000); return; }
+  if (r < 0.3) { irPara(a, a.casa, "mesa"); falar(a, climaFechado(a.id) ? "⛈️ Caos lá fora… portão fechado pra mim" : "🗺️ esperando um sinal…", 5000); }
+  else if (r < 0.5) { irPara(a, "taverna", sorteia(["balcao", "mesa1", "mesa2", "lareira"])); falar(a, sorteia(["🍺 uma cerveja", "🔥 esquentando na lareira", "🎲 jogando dados"]), 4000); }
+  else if (r < 0.65) { irPara(a, "oraculo", sorteia(["estante", "pulpito"])); falar(a, "🔮 o que diz a profecia?", 4000); }
+  else { irPara(a, a.casa, sorteia(pts)); if (Math.random() < 0.4) falar(a, sorteia(["afiando as armas ⚒️", "esperando um sinal…", "contando o ouro 🪙"]), 3500); }
+}
+function ideiaRei(a) {
+  const r = Math.random();
+  if (!estado) { irPara(a, "rei", "trono"); return; }
+  const lider = traderInfo(estado.ranking[0]);
+  if (r < 0.45) { irPara(a, "rei", "trono"); falar(a, lider && lider.nota != null ? `campeão: ${lider.emoji} ${lider.nome}` : "observando os aventureiros 👀", 5000); }
+  else if (r < 0.65) { irPara(a, "rei", sorteia(["mesa", "ouro", "baus"])); falar(a, "conferindo o tesouro 📜", 4500); }
+  else { const alvo = sorteia(estado.traders.map(t => t.id).filter(id => agentes[id]));
+    if (alvo) { irPara(a, alvo, "centro"); falar(a, `e então, ${traderInfo(alvo).nome}?`, 4000); } }
+}
+const boletim = () => estado && estado.pesquisador && estado.pesquisador.boletim;
+function ideiaOraculo(a) {
+  const r = Math.random(), b = boletim();
+  if (r < 0.5) { irPara(a, "oraculo", "bola"); falar(a, b ? "🔮 " + b.profecia : "🔮 a profecia ainda está se formando…", 6000); }
+  else if (r < 0.8) { irPara(a, "oraculo", sorteia(["estante", "mesa"])); falar(a, "📚 lendo os pergaminhos", 4000); }
+  else irPara(a, "oraculo", "pulpito");
+}
+
+// ---------- efeitos (loot, dano) ----------
+const efeitos = [];
+function loot(x, y) { for (let i = 0; i < 18; i++) efeitos.push({x, y: y - 20, vx: (Math.random() - .5) * 60, vy: -40 - Math.random() * 50, t: 0, vida: 1.4, tipo: "moeda"}); }
+function dano(a) { efeitos.push({alvo: a, t: 0, vida: 1.2, tipo: "dano"}); }
+
+function eventos() {
+  for (const t of estado.traders) {
+    const casa = t.id, classe = CLASSE[t.id];
+    if (!agentes[t.id] && PONTOS[casa]) novoAgente(t.id, casa, "mesa");
+    const a = agentes[t.id]; if (!a) continue;
+    const agoraPares = new Set((t.abertas || []).map(o => o.par)), antes = anterior[t.id];
+    if (antes) {
+      for (const par of agoraPares) if (!antes.pares.has(par)) {
+        const L = LUTA[t.id]; irPara(a, L.sala, L.p); a.velocidade = 2.2; a.ocupadoAte = performance.now() + 9000;
+        falar(a, `⚔️ NOVA MISSÃO: ${par.replace("/USDT", "")}! partindo para a dungeon`, 8000);
+      }
+      for (const par of antes.pares) if (!agoraPares.has(par)) {
+        const ganhou = t.ganhos > antes.ganhos;
+        irPara(a, "rei", "baus"); a.velocidade = 1.6; a.ocupadoAte = performance.now() + 14000;
+        if (ganhou) { falar(a, `🎁 voltei com loot de ${par.replace("/USDT", "")}!`, 8000); loot(a.x, a.y); falar(agentes.cfo, `bom trabalho, ${t.nome}! +XP ⭐`, 6000); }
+        else { falar(a, `💥 ${par.replace("/USDT", "")} deu dano…`, 8000); dano(a); falar(agentes.cfo, `levante-se, ${t.nome}.`, 6000); }
+      }
+    }
+    anterior[t.id] = {pares: agoraPares, ganhos: t.ganhos};
+  }
+}
+
+// ---------- desenho ----------
+function desenharMundo(agora) {
+  g.fillStyle = "#0d0a10"; g.fillRect(0, 0, W, H);
+  // corredor de pedra
+  for (let x = 0; x < W; x += 16) for (let y = RH; y < RH + COR; y += 16) {
+    g.fillStyle = ((x + y) / 16) % 2 ? "#3a3640" : "#353139"; g.fillRect(x, y, 16, 16);
+    g.fillStyle = "#2a2730"; g.fillRect(x, y, 16, 1); g.fillRect(x, y, 1, 16);
+  }
+  g.fillStyle = "#00000055"; g.fillRect(0, RH, W, 4);
+  // trecho da dungeon: túnel escuro com limo + portão de ferro levantado na saída do castelo
+  for (let x = X_DG; x < W; x += 16) for (let y = RH; y < RH + COR; y += 16) {
+    g.fillStyle = ((x + y) / 16) % 2 ? "#23262a" : "#1e2125"; g.fillRect(x, y, 16, 16);
+    g.fillStyle = "#14161a"; g.fillRect(x, y, 16, 1); g.fillRect(x, y, 1, 16);
+    if (((x * 7 + y * 3) / 16) % 5 === 0) { g.fillStyle = "#2f4a2a"; g.fillRect(x + 4, y + 9, 6, 3); }
+  }
+  g.fillStyle = "#4a4550"; g.fillRect(X_DG - 6, RH, 6, COR); g.fillRect(X_DG + 1, RH, 6, COR);   // pilares do portão
+  const caos = emCaos(), grade = caos ? 24 : 9;                   // no Caos a grade desce até a metade
+  g.fillStyle = "#2b2830"; for (let i = 0; i < 4; i++) g.fillRect(X_DG - 7 + i * 4, RH, 2, grade);
+  if (caos) { g.fillRect(X_DG - 7, RH + grade - 3, 15, 2); g.fillStyle = "#7a2a10"; for (let i = 0; i < 4; i++) g.fillRect(X_DG - 7 + i * 4, RH + grade, 2, 2); }
+  g.font = "600 8px 'Pixelify Sans',monospace"; g.textAlign = "center";
+  if (caos) { g.fillStyle = Math.sin(agora / 300) > -0.3 ? "#ff7a3a" : "#ffb070"; g.fillText("🔥 DUNGEON EM CAOS", X_DG + 64, RH + COR - 6); }
+  else { g.fillStyle = "#c9b27a"; g.fillText("⚔️ DUNGEON", X_DG + 40, RH + COR - 6); }
+  for (const [s, info] of Object.entries(SALAS)) {
+    const [ox, oy] = origem(s);
+    if (IMG[s]) g.drawImage(IMG[s], ox, oy, RW, RH);
+    // placa com o nome
+    g.font = "600 9px 'Pixelify Sans',monospace"; const w = g.measureText(info.nome).width + 10;
+    const py = info.cima ? oy + RH - 14 : oy + 2;
+    g.fillStyle = "#000000aa"; g.fillRect(ox + 6, py, w, 12);
+    g.fillStyle = "#f2c14e"; g.textAlign = "left"; g.fillText(info.nome, ox + 11, py + 9);
+  }
+  // tochas tremulando (brilho suave sobre o mapa; antes oscilava tanto que parecia a tela piscando)
+  const fl = 0.07 + 0.012 * Math.sin(agora / 400) + 0.006 * Math.sin(agora / 170);
+  g.fillStyle = `rgba(255,170,60,${fl.toFixed(3)})`; g.fillRect(0, 0, W, H);
+}
+// portas de trás abertas (vão escuro em arco) nas salas de baixo
+const PORTA = {x0: 114, x1: 141, y0: 17, y1: 47};
+function desenharPortasAbertas() {
+  for (const [s, info] of Object.entries(SALAS)) {
+    if (info.cima) continue;
+    const [ox, oy] = origem(s), w = PORTA.x1 - PORTA.x0, r = w / 2;
+    g.fillStyle = "#07060a"; g.beginPath();
+    g.moveTo(ox + PORTA.x0 + 1, oy + PORTA.y1); g.lineTo(ox + PORTA.x0 + 1, oy + PORTA.y0 + r);
+    g.arc(ox + PORTA.x0 + r + .5, oy + PORTA.y0 + r, r - 1, Math.PI, 0); g.lineTo(ox + PORTA.x1 - 1, oy + PORTA.y1); g.fill();
+    const gr = g.createLinearGradient(0, oy + PORTA.y0, 0, oy + PORTA.y1);
+    gr.addColorStop(0, "#00000000"); gr.addColorStop(1, "#2a222a"); g.fillStyle = gr;
+    g.fillRect(ox + PORTA.x0 + 3, oy + PORTA.y1 - 10, w - 6, 10);
+  }
+}
+// redesenha as paredes por cima de quem está atrás delas (atravessando a porta)
+function parede(img, ox, oy, x, y, w, h) { g.drawImage(img, x, y, w, h, ox + x, oy + y, w, h); }
+function paredesNaFrente(a) {
+  for (const [s, info] of Object.entries(SALAS)) {
+    const [ox, oy] = origem(s), img = IMG[s]; if (!img) continue;
+    if (a.x < ox || a.x >= ox + RW) continue;
+    const ly = a.y - oy;
+    if (info.cima && ly > 200 && ly < 256) { // parede de baixo das salas de cima
+      parede(img, ox, oy, 0, 236, 112, 20); parede(img, ox, oy, 144, 236, 112, 20);
+    }
+  }
+}
+const QUADRO_GOLPE = 85; // ms por quadro da animação de ataque (7 quadros)
+function sprite(a, agora) {
+  const sp = SPR[CLASSE[a.id] || a.id]; if (!sp) return;
+  const d = sp.dirs[a.dir] || sp.dirs.south, anda = a.rota.length > 0;
+  let img = anda && d.walk.length ? d.walk[Math.floor(a.passo) % d.walk.length] : d.idle;
+  let s = sp.size, x = Math.round(a.x - s / 2), y = Math.round(a.y - s + 6);
+  if (!anda && a.golpe && sp.ataque) {            // golpeando: quadros maiores, centrados no mesmo ponto do pé
+    const q = Math.floor((agora - a.golpe) / QUADRO_GOLPE);
+    if (q < sp.ataque.frames.length) { img = sp.ataque.frames[q]; s = sp.ataque.size;
+      x = Math.round(a.x - s / 2); y = Math.round(a.y + 6 - 24 - s / 2); } else a.golpe = 0;
+  }
+  if (a.ferido && agora < a.ferido) g.filter = "brightness(1.8) sepia(1) saturate(6) hue-rotate(-50deg)";
+  // atravessando a porta de trás de uma sala de baixo: só aparece no vão da porta, no corredor ou dentro da sala
+  const col = Math.min(NCOL - 1, Math.floor(a.x / RW)), oy = RH + COR, ly = a.y - oy, naPorta = ly > -40 && ly < 50;
+  g.save();
+  if (naPorta) { const ox = col * RW; g.beginPath();
+    g.rect(ox + PORTA.x0 + 1, oy + PORTA.y0 + 2, PORTA.x1 - PORTA.x0 - 2, 60);
+    g.rect(ox, oy + 48, RW, 200); if (ly < 8) g.rect(ox, oy - 200, RW, 200); g.clip(); }
+  if (!naPorta || ly > 6) { g.fillStyle = "#0006"; g.beginPath(); g.ellipse(a.x, a.y + 2, 10, 4, 0, 0, 7); g.fill(); }
+  if (img) g.drawImage(img, x, y, s, s);
+  g.restore(); g.filter = "none";
+  const ef = efeitos.find(e => e.tipo === "dano" && e.alvo === a);
+  if (ef && Math.floor(ef.t * 10) % 2 === 0) { g.globalCompositeOperation = "source-atop"; g.globalCompositeOperation = "source-over"; g.fillStyle = "#ff000055"; g.fillRect(x + 10, y + 8, s - 20, s - 10); }
+}
+// balões em HTML por cima do mapa (texto nítido em qualquer tamanho de tela)
+const camadaBaloes = document.getElementById("baloes"), divBalao = {};
+function baloes(agora) {
+  for (const a of Object.values(agentes)) {
+    let d = divBalao[a.id];
+    const ativo = a.balao && agora < a.balaoAte;
+    if (!ativo) { if (d) d.style.display = "none"; continue; }
+    if (!d) { d = divBalao[a.id] = document.createElement("div"); d.className = "balao"; camadaBaloes.appendChild(d); }
+    if (d.textContent !== a.balao) d.textContent = a.balao;
+    d.style.display = "block";
+    d.style.left = (a.x / W * 100) + "%"; d.style.top = ((a.y - 46) / H * 100) + "%";
+  }
+}
+function desenharEfeitos(dt) {
+  for (let i = efeitos.length - 1; i >= 0; i--) {
+    const e = efeitos[i]; e.t += dt; if (e.t > e.vida) { efeitos.splice(i, 1); continue; }
+    if (e.tipo === "moeda") { e.vy += 140 * dt; e.x += e.vx * dt; e.y += e.vy * dt;
+      g.fillStyle = "#7a5410"; g.fillRect(e.x - 2, e.y - 2, 5, 5); g.fillStyle = "#f2c14e"; g.fillRect(e.x - 1, e.y - 2, 3, 4); }
+    else if (e.tipo === "num") {                 // número de dano subindo
+      const k = e.t / e.vida; g.globalAlpha = 1 - k * k;
+      g.font = "700 10px 'Pixelify Sans',monospace"; g.textAlign = "center"; g.lineWidth = 3; g.strokeStyle = "#000";
+      g.strokeText(e.txt, e.x, e.y - k * 18); g.fillStyle = e.cor; g.fillText(e.txt, e.x, e.y - k * 18); g.globalAlpha = 1;
+    } else if (e.tipo === "tiro" && e.t >= 0) {              // flecha do Elfo / bola de fogo do Mago
+      const k = Math.min(1, e.t / e.vida), x = e.x0 + (e.x1 - e.x0) * k, y = e.y0 + (e.y1 - e.y0) * k;
+      if (e.estilo === "fogo") { g.fillStyle = "#ff8a1e"; g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fill();
+        g.fillStyle = "#ffe08a"; g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill();
+        g.fillStyle = "#ff5a1e66"; g.fillRect(x - 9, y - 1, 6, 2); }
+      else { g.fillStyle = "#d9c9a0"; g.fillRect(x - 7, y, 9, 1); g.fillStyle = "#e8e8e8"; g.fillRect(x + 2, y - 1, 2, 3); }
+    } else if (e.tipo === "puff") {              // monstro sumindo
+      g.fillStyle = `rgba(160,150,170,${(1 - e.t / e.vida) * 0.6})`;
+      for (let j = 0; j < 6; j++) { const ang = j * 1.05 + e.t * 2, r = 4 + e.t * 26; g.fillRect(e.x + Math.cos(ang) * r - 2, e.y - 14 + Math.sin(ang) * r * 0.6 - 2, 4, 4); }
+    }
+  }
+}
+// ---------- Caos: a dungeon pega fogo (só a 4ª coluna; o castelo fica normal) ----------
+const emCaos = () => !!estado && (estado.clima || {}).regime === "caos";
+const brasas = [];
+function labareda(x, y, comp, dx, dy, t) {        // língua de fogo em 3 camadas (vermelho, laranja, amarelo)
+  const C = ["#b3260e", "#ff6a1a", "#ffd25a"], K = [1, .62, .3];
+  for (let i = 0; i < 3; i++) { const L = Math.max(1, Math.round(comp * K[i]));
+    g.fillStyle = C[i];
+    if (dx) g.fillRect(dx > 0 ? x : x - L, y + i, L, 4 - i); else g.fillRect(x + i, y - L, 4 - i, L); }
+}
+function caosDG(agora, dt) {
+  if (!emCaos()) { brasas.length = 0; return; }
+  const s = agora / 1000, x0 = X_DG, x1 = W;
+  // calor vermelho pulsando devagar
+  g.fillStyle = `rgba(190,35,10,${(0.13 + 0.05 * Math.sin(s * 1.6)).toFixed(3)})`; g.fillRect(x0, 0, RW, H);
+  const gr = g.createLinearGradient(x0, 0, x1, 0);
+  gr.addColorStop(0, "rgba(255,90,20,.38)"); gr.addColorStop(.2, "rgba(255,90,20,0)");
+  gr.addColorStop(.8, "rgba(255,90,20,0)"); gr.addColorStop(1, "rgba(255,90,20,.38)");
+  g.fillStyle = gr; g.fillRect(x0, 0, RW, H);
+  // labaredas nas paredes laterais
+  for (let y = 0; y < H; y += 4) {
+    const n1 = Math.sin(y * .37 + s * 7) + Math.sin(y * .11 - s * 4.1), n2 = Math.sin(y * .29 - s * 6.3 + 2) + Math.sin(y * .17 + s * 3.7);
+    labareda(x0, y, 9 + 4 * n1, 1, 0, s); labareda(x1, y, 9 + 4 * n2, -1, 0, s);
+  }
+  // fogo subindo do chão da cripta
+  for (let x = x0; x < x1; x += 4) {
+    const n = Math.sin(x * .31 + s * 8) + Math.sin(x * .07 - s * 3.3) * 1.4;
+    labareda(x, H, 11 + 5 * n, 0, -1, s);
+  }
+  // brasas subindo
+  const nova = Math.min(6, Math.round(dt * 45 + Math.random()));
+  for (let i = 0; i < nova; i++) brasas.push({x: x0 + 8 + Math.random() * (RW - 16), y: Math.random() < .5 ? H - 6 : RH + COR / 2 + Math.random() * 30,
+    vy: -18 - Math.random() * 30, f: Math.random() * 6, t: 0, vida: 1.6 + Math.random() * 1.8});
+  for (let i = brasas.length - 1; i >= 0; i--) { const b = brasas[i]; b.t += dt;
+    if (b.t > b.vida || b.y < 0) { brasas.splice(i, 1); continue; }
+    b.y += b.vy * dt; const x = b.x + Math.sin(b.t * 3 + b.f) * 4, k = 1 - b.t / b.vida;
+    g.fillStyle = k > .5 ? `rgba(255,210,90,${k.toFixed(2)})` : `rgba(255,110,30,${k.toFixed(2)})`;
+    g.fillRect(Math.round(x), Math.round(b.y), 2, 2); }
+}
+const numero = (x, y, txt, cor) => efeitos.push({tipo: "num", x, y, txt, cor, t: 0, vida: 1.1});
+
+// ---------- lutas na dungeon ----------
+// Só visual: o desfecho de cada luta não muda nada no bot. A sorte acompanha a operação:
+// ganhando, o aventureiro acerta mais e apanha menos; perdendo, o contrário.
+const lutas = {}; // id do trader -> monstro atual
+function novoMonstro(a, agora) {
+  const L = LUTA[a.id], tipo = sorteia(MOBS), pior = (traderInfo(a.id)?.abertas || []).some(o => o.lucro < 0);
+  const hp = (pior ? 4 : 3) + Math.floor(Math.random() * 3);
+  return {id: "mob_" + a.id, mob: tipo, x: a.x + L.alcance, y: a.y, rota: [], dir: "west", hp, max: hp,
+          estado: "surgindo", t0: agora, golpe: 0, proxGolpe: agora + 1800 + Math.random() * 1500};
+}
+function atualizaLutas(agora) {
+  for (const a of Object.values(agentes)) {
+    if (!LUTA[a.id]) continue;
+    const t = traderInfo(a.id), emMissao = t && (t.abertas || []).length > 0 && naLuta(a);
+    let m = lutas[a.id];
+    if (!emMissao) { if (m && m.estado !== "morto") { efeitos.push({tipo: "puff", x: m.x, y: m.y, t: 0, vida: .7}); } delete lutas[a.id]; continue; }
+    a.dir = "east";
+    if (!m || (m.estado === "morto" && agora > m.renasce)) {
+      m = lutas[a.id] = novoMonstro(a, agora);
+      if (Math.random() < .4) falar(a, sorteia([`um ${NOME_MOB[m.mob]} apareceu!`, "lá vem mais um…", "⚔️ em guarda!"]), 2500);
+      continue;
+    }
+    if (m.estado === "surgindo" && agora - m.t0 > 700) { m.estado = "lutando"; a.proxGolpe = agora + 300 + Math.random() * 600; }
+    if (m.estado === "morrendo" && agora - m.t0 > 700) { m.estado = "morto"; m.renasce = agora + 1500 + Math.random() * 3500; }
+    if (m.estado !== "lutando") continue;
+    const ganhando = (t.abertas || []).reduce((s, o) => s + o.lucro, 0) >= 0, L = LUTA[a.id];
+    if (agora > (a.proxGolpe || 0)) {          // golpe do aventureiro
+      a.golpe = agora; a.proxGolpe = agora + 1300 + Math.random() * 1300;
+      const acerta = Math.random() < (ganhando ? .85 : .5);
+      if (L.tiro) efeitos.push({tipo: "tiro", estilo: L.tiro, x0: a.x + 12, y0: a.y - 22, x1: m.x - 6, y1: m.y - 20, t: -0.35, vida: .25});
+      setTimeout(() => {
+        if (m.estado !== "lutando") return;
+        if (!acerta) { numero(m.x, m.y - 44, "errou!", "#c9c2b0"); return; }
+        const dano = 6 + Math.floor(Math.random() * (ganhando ? 20 : 10));
+        m.hp -= 1; m.ferido = performance.now() + 180; numero(m.x, m.y - 44, "-" + dano, "#ffd35c");
+        if (m.hp <= 0) { m.estado = "morrendo"; m.t0 = performance.now(); efeitos.push({tipo: "puff", x: m.x, y: m.y, t: 0, vida: .8});
+          if (ganhando) { loot(m.x, m.y); if (Math.random() < .5) falar(a, sorteia(["💰 loot!", "próximo!", "fácil demais"]), 2500); } }
+      }, L.tiro ? 620 : 4 * QUADRO_GOLPE + 80);
+    }
+    if (agora > m.proxGolpe) {                 // golpe do monstro
+      m.golpe = agora; m.proxGolpe = agora + (ganhando ? 2600 : 1500) + Math.random() * 1500;
+      const acerta = Math.random() < (ganhando ? .35 : .75);
+      setTimeout(() => {
+        if (m.estado !== "lutando") return;
+        if (!acerta) { numero(a.x, a.y - 46, "defendeu", "#9fd3ff"); return; }
+        a.ferido = performance.now() + 220; numero(a.x, a.y - 46, "-" + (4 + Math.floor(Math.random() * 14)), "#ff6b6b");
+        if (!ganhando && Math.random() < .3) falar(a, sorteia(["ai!", "esse dói…", "segura a linha!"]), 2000);
+      }, 4 * QUADRO_GOLPE + 80);
+    }
+  }
+}
+function desenharMonstro(m, agora) {
+  const sp = SPR[m.mob]; if (!sp) return;
+  let img = (sp.dirs.west || sp.dirs.south).idle, s = sp.size, x = Math.round(m.x - s / 2), y = Math.round(m.y - s + 6);
+  if (m.golpe && sp.ataque) { const q = Math.floor((agora - m.golpe) / QUADRO_GOLPE);
+    if (q < sp.ataque.frames.length) { img = sp.ataque.frames[q]; s = sp.ataque.size; x = Math.round(m.x - s / 2); y = Math.round(m.y + 6 - 24 - s / 2); }
+    else m.golpe = 0; }
+  const k = m.estado === "surgindo" ? Math.min(1, (agora - m.t0) / 700) : m.estado === "morrendo" ? Math.max(0, 1 - (agora - m.t0) / 700) : 1;
+  g.globalAlpha = k; g.fillStyle = "#0006"; g.beginPath(); g.ellipse(m.x, m.y + 2, 10, 4, 0, 0, 7); g.fill();
+  if (m.ferido && agora < m.ferido) g.filter = "brightness(2.2)";
+  if (img) g.drawImage(img, x, y + Math.round((1 - k) * 6), s, s);
+  g.filter = "none"; g.globalAlpha = 1;
+  if (m.estado === "lutando") { // barrinha de vida do monstro
+    g.fillStyle = "#000"; g.fillRect(m.x - 11, m.y - 46, 22, 4); g.fillStyle = "#e0524f"; g.fillRect(m.x - 10, m.y - 45, 20 * Math.max(0, m.hp) / m.max, 2);
+  }
+}
+
+// ---------- loop ----------
+let ultimo = performance.now();
+function passo(agora) {
+  const dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
+  for (const a of Object.values(agentes)) {
+    if (a.rota.length) {
+      const alvo = a.rota[0], dx = alvo.x - a.x, dy = alvo.y - a.y, d = Math.hypot(dx, dy), v = 42 * (a.velocidade || 1) * dt;
+      a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "east" : "west") : (dy > 0 ? "south" : "north");
+      if (d <= v) { a.x = alvo.x; a.y = alvo.y; a.rota.shift(); if (!a.rota.length) { a.velocidade = 1; a.dir = "south"; } }
+      else { a.x += dx / d * v; a.y += dy / d * v; a.passo += dt * 9 * (a.velocidade || 1); }
+    } else if (agora > a.proximaIdeia && !(a.ocupadoAte > agora)) {
+      if (a.id === "cfo") ideiaRei(a); else if (a.id === "pesquisador") ideiaOraculo(a); else if (estado) ideiaTrader(a);
+      a.proximaIdeia = agora + 6000 + Math.random() * 9000;
+    }
+  }
+  if (estado) atualizaLutas(agora);
+  g.setTransform(ESC, 0, 0, ESC, 0, 0); g.imageSmoothingEnabled = false;
+  desenharMundo(agora); desenharPortasAbertas();
+  const mobs = Object.values(lutas).filter(m => m.estado !== "morto").map(m => ({y: m.y, m}));
+  const ordem = Object.values(agentes).map(a => ({y: a.y, a})).concat(mobs).sort((p, q) => p.y - q.y);
+  ordem.forEach(o => { if (o.m) desenharMonstro(o.m, agora); else { sprite(o.a, agora); paredesNaFrente(o.a); } });
+  caosDG(agora, dt); desenharEfeitos(dt); baloes(agora);
+  requestAnimationFrame(passo);
+}
+
+// ---------- fichas ----------
+function barra(pct, cor) { return `<div class="barra"><i style="width:${Math.max(0, Math.min(100, pct * 100)).toFixed(0)}%;background:${cor}"></i></div>`; }
+function desenharRetrato(cv, classe) {
+  const sp = SPR[classe]; if (!sp) return; const c = cv.getContext("2d"); c.imageSmoothingEnabled = false;
+  c.clearRect(0, 0, cv.width, cv.height); const img = sp.dirs.south.idle; if (img) c.drawImage(img, 0, 0, cv.width, cv.height);
+}
+// diário de bordo: posições abertas no topo + operações fechadas (mais recente primeiro)
+const MOTIVO = {alvo: "🎯 alvo", stop: "🛑 stop", tempo_esgotado: "⏳ tempo", stop_do_dia: "😡 stop do dia",
+  force_exit: "✋ manual", stop_loss: "🛑 stop", trailing_stop_loss: "🛑 stop móvel", roi: "🎯 alvo", exit_signal: "🚪 sinal"};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+const preco = v => v == null ? "?" : num(v, v >= 100 ? 2 : v >= 1 ? 4 : 6);
+const lado = l => l === "venda" ? '<span title="venda (short): ganha se cair">▼ venda</span>' : '<span title="compra: ganha se subir">▲ compra</span>';
+function diario(t) {
+  const ab = t.operacoes_abertas || [], fe = t.historico || [];
+  const linhas = ab.map(o => `<tr class="aberta" title="entrada ${preco(o.entrada)} · agora ${preco(o.atual)}${o.alvo ? " · alvo " + preco(o.alvo) : ""}${o.stop ? " · stop " + preco(o.stop) : ""}">
+      <td>⚔️ <b>${esc(o.par)}</b></td><td>${lado(o.lado)}</td>
+      <td class="n ${o.lucro >= 0 ? "pos" : "neg"}">${fmt(o.lucro, 2)}%</td><td class="n ${o.usdt >= 0 ? "pos" : "neg"}">${fmt(o.usdt, 2)}</td>
+      <td>em aberto <span class="q">desde ${esc(o.abriu || o.desde)}</span></td></tr>`)
+    .concat(fe.map(o => `<tr title="entrada ${preco(o.entrada)} → saída ${preco(o.saida)} · abriu ${esc(o.abriu)}">
+      <td>${esc(o.par)}</td><td>${lado(o.lado)}</td>
+      <td class="n ${o.lucro >= 0 ? "pos" : "neg"}">${fmt(o.lucro, 2)}%</td><td class="n ${o.usdt >= 0 ? "pos" : "neg"}">${fmt(o.usdt, 2)}</td>
+      <td>${MOTIVO[o.motivo] || esc(o.motivo)} <span class="q">${esc(o.fechou)}</span></td></tr>`));
+  const corpo = linhas.length ? linhas.join("") : `<tr><td colspan="5" class="vz">Nenhuma missão ainda. ${estado.regime && estado.regime.liberado === false ? "⛈️ Portões fechados." : "Esperando um sinal…"}</td></tr>`;
+  return `<div class="diario-tit"><span>📖 Diário de bordo</span><span>${ab.length} em aberto · ${fe.length} fechadas</span></div>
+    <div class="diario" data-id="${t.id}"><table><thead><tr><th>Par</th><th>Lado</th><th class="n">%</th><th class="n">USDT</th><th>Situação</th></tr></thead>
+    <tbody>${corpo}</tbody></table></div>`;
+}
+// última decisão do Conselho de domingo (o aventureiro propõe 1 mudança; o exame de backtest aprova ou não)
+function conselhoFicha(id) {
+  const c = estado.conselho, r = c && c.traders && c.traders[id];
+  if (!r) return `<div class="conselho"><b>🏛️ Conselho de domingo:</b> ainda não houve (domingo, 19h).</div>`;
+  const RES = {aprovada: "✅ aprovada", reprovada: "❌ reprovada no exame", manteve: "🤝 manteve tudo", invalida: "⚠️ proposta inválida", erro: "💥 erro"};
+  const quando = new Date(c.data).toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit"});
+  const pr = r.proposta ? ` <b>${esc(r.proposta.parametro)}</b> ${esc(r.proposta.de)} → ${esc(r.proposta.para)}:` : "";
+  return `<div class="conselho" title="${esc(r.analise || "")}"><b>🏛️ Conselho ${quando}${c.aplicou ? "" : " (ensaio)"}:</b>${pr} ${RES[r.resultado] || esc(r.resultado)}
+    ${r.fala ? `<i>“${esc(r.fala)}”</i>` : ""}</div>`;
+}
+function fichas() {
+  const el = document.getElementById("fichas"), rolagem = {};
+  el.querySelectorAll(".diario").forEach(d => rolagem[d.dataset.id] = d.scrollTop); // mantém a rolagem na atualização
+  el.innerHTML = estado.ranking.map((id, i) => {
+    const t = traderInfo(id), r = rpg(t), cl = CLASSE[id];
+    return `<div class="ficha"><canvas width="48" height="48" data-classe="${cl}"></canvas><div>
+      <h3>${i < 3 && t.nota != null ? ["🥇", "🥈", "🥉"][i] + " " : ""}${t.nome} <small>· ${TITULO[cl] || ""}</small></h3>
+      <div class="rot"><span class="lvl">Nível ${r.nivel}</span><span>⭐ ${r.xp} / ${r.prox} XP</span></div>${barra(r.pct, "var(--xp)")}
+      <div class="rot"><span>❤️ HP ${r.hp}/100</span><span>queda ${t.queda30.toFixed(1).replace(".", ",")}% de ${t.limite}%</span></div>${barra(r.hp / 100, "var(--hp)")}</div>
+      <div class="info"><span>🪙 <b>${num(r.ouro)}</b> ouro (<span class="${t.total >= 0 ? "pos" : "neg"}">${fmt(t.total)}%</span>)</span>
+      <span>🎁 <b>${r.baus}</b> baús</span><span>⚔️ <b>${(t.abertas || []).length}</b> em missão</span>
+      <span>📜 ${t.nota != null ? "nota <b>" + fmt(t.nota) + "</b>" : `aprendiz ${t.dias}/7 dias`}</span></div>${conselhoFicha(id)}${diario(t)}</div>`;
+  }).join("");
+  el.querySelectorAll(".diario").forEach(d => { if (rolagem[d.dataset.id]) d.scrollTop = rolagem[d.dataset.id]; });
+  el.querySelectorAll("canvas[data-classe]").forEach(cv => desenharRetrato(cv, cv.dataset.classe));
+}
+
+function painelBoletim() {
+  const el = document.getElementById("boletim"), b = boletim();
+  if (!b) { el.hidden = true; return; }
+  const mg = b.medo_ganancia || {}, IMP = {positivo: "🟢", negativo: "🔴", neutro: "⚪"};
+  const quando = b.gerado ? new Date(b.gerado).toLocaleString("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}) : "";
+  el.innerHTML = `<h2>🔮 Boletim do Oráculo <span class="risco ${esc(b.risco)}">risco ${esc(b.risco)}</span>
+      ${mg.hoje != null ? `<small>medo/ganância ${mg.hoje}/100 (${esc(mg.classe)})</small>` : ""}<small>${quando}</small></h2>
+    <div class="prof">“${esc(b.profecia)}”</div><p>${esc(b.resumo)}</p><p><small>${esc(b.motivo_risco || "")}</small></p>
+    <ul>${(b.destaques || []).map(d => `<li>${IMP[d.impacto] || "⚪"} ${esc(d.titulo)} <small>· ${esc(d.fonte)}</small></li>`).join("")}</ul>`;
+  el.hidden = false;
+}
+
+// ---------- dados ----------
+async function carregar() {
+  try { const r = await fetch("estado.json?t=" + Date.now(), {cache: "no-store"}); estado = await r.json(); } catch (e) { return; }
+  document.getElementById("btc").textContent = estado.btc.preco ? num(estado.btc.preco, 0) + " USDT" : "?";
+  const br = document.getElementById("btcret"); br.textContent = fmt(estado.btc.ret) + "%"; br.className = estado.btc.ret >= 0 ? "pos" : "neg";
+  const cl = (estado.clima || {}).regime, re = document.getElementById("regime");
+  const CLIMA = {alta: ["☀️ Alta", "pos"], baixa: ["🌧️ Baixa", "neg"], lateral: ["☁️ Lateral", ""], caos: ["⛈️ Caos", "neg"]};
+  [re.textContent, re.className] = CLIMA[cl] || ["?", ""];
+  document.getElementById("tempestade").style.display = cl === "caos" ? "block" : "none";
+  painelBoletim();
+  document.getElementById("atual").textContent = new Date(estado.atualizado).toLocaleString("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+  eventos(); fichas();
+}
+
+// ---------- clique ----------
+tela.addEventListener("click", ev => {
+  const r = tela.getBoundingClientRect(), k = W / r.width, mx = (ev.clientX - r.left) * k, my = (ev.clientY - r.top) * k;
+  const a = Object.values(agentes).find(a => Math.abs(a.x - mx) < 14 && my > a.y - 40 && my < a.y + 6);
+  const pop = document.getElementById("pop");
+  if (!a) { pop.style.display = "none"; return; }
+  let corpo;
+  if (a.id === "cfo") corpo = `<h3>👑 Rei da Guilda</h3><p>É o Juiz: dá as notas todo dia, guarda o tesouro e manda o resumo às 21h no WhatsApp. Toda semana entrega a recompensa ao melhor aventureiro.</p>`;
+  else if (a.id === "pesquisador") { const b = boletim();
+    corpo = b ? `<h3>🔮 Oráculo</h3><p><i>“${esc(b.profecia)}”</i></p><p>${esc(b.resumo)}</p><p>Risco do dia: <b>${esc(b.risco)}</b></p><small>Só informativo: o Oráculo não mexe nos aventureiros.</small>`
+              : `<h3>🔮 Oráculo</h3><p>A profecia de hoje ainda não chegou.</p>`; }
+  else { const t = traderInfo(a.id), q = rpg(t);
+    corpo = `<h3>${t.nome} · ${TITULO[CLASSE[a.id]]}</h3><small>${t.perfil}</small><dl>
+      <div><dt>Nível</dt><dd>${q.nivel} (⭐ ${q.xp} XP)</dd></div>
+      <div><dt>❤️ HP</dt><dd>${q.hp}/100</dd></div>
+      <div><dt>🪙 Ouro</dt><dd>${num(t.patrimonio)} (${fmt(t.total)}%)</dd></div>
+      <div><dt>🎁 Baús / 💥 danos</dt><dd>${t.ganhos} / ${t.perdas}</dd></div>
+      <div><dt>⚔️ Em missão</dt><dd>${(t.abertas || []).map(o => o.par.replace("/USDT", "") + " " + fmt(o.lucro) + "%").join(", ") || "nenhuma"}</dd></div>
+      <div><dt>📜 Nota</dt><dd>${t.nota != null ? fmt(t.nota) : "aprendiz (" + t.dias + "/7 dias)"}</dd></div></dl>`; }
+  pop.innerHTML = corpo; pop.style.display = "block";
+  const pr = tela.parentElement.getBoundingClientRect();
+  pop.style.left = Math.max(6, Math.min(ev.clientX - pr.left + 10, pr.width - 270)) + "px"; pop.style.top = Math.max(ev.clientY - pr.top - 80, 6) + "px";
+});
+
+carregarArte().then(() => { carregar(); setInterval(carregar, 60000); requestAnimationFrame(passo); });
+</script>
+</body>
+</html>

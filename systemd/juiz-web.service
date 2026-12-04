@@ -1,0 +1,8 @@
+[Unit]
+Description=Painel da Sala do CFO (http://localhost:8090)
+After=network-online.target
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8090 --bind 0.0.0.0 --directory /opt/crypto-bot/juiz/site
+Restart=always
+[Install]
+WantedBy=multi-user.target

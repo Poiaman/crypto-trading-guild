@@ -1,0 +1,406 @@
+{
+ "anao": {
+  "size": 48,
+  "dirs": {
+   "south": {
+    "idle": "assets/sprites/anao/south.png",
+    "walk": [
+     "assets/sprites/anao/south/frame_000.png",
+     "assets/sprites/anao/south/frame_001.png",
+     "assets/sprites/anao/south/frame_002.png",
+     "assets/sprites/anao/south/frame_003.png",
+     "assets/sprites/anao/south/frame_004.png",
+     "assets/sprites/anao/south/frame_005.png"
+    ]
+   },
+   "north": {
+    "idle": "assets/sprites/anao/north.png",
+    "walk": [
+     "assets/sprites/anao/north/frame_000.png",
+     "assets/sprites/anao/north/frame_001.png",
+     "assets/sprites/anao/north/frame_002.png",
+     "assets/sprites/anao/north/frame_003.png",
+     "assets/sprites/anao/north/frame_004.png",
+     "assets/sprites/anao/north/frame_005.png"
+    ]
+   },
+   "east": {
+    "idle": "assets/sprites/anao/east.png",
+    "walk": [
+     "assets/sprites/anao/east/frame_000.png",
+     "assets/sprites/anao/east/frame_001.png",
+     "assets/sprites/anao/east/frame_002.png",
+     "assets/sprites/anao/east/frame_003.png",
+     "assets/sprites/anao/east/frame_004.png",
+     "assets/sprites/anao/east/frame_005.png"
+    ]
+   },
+   "west": {
+    "idle": "assets/sprites/anao/west.png",
+    "walk": [
+     "assets/sprites/anao/west/frame_000.png",
+     "assets/sprites/anao/west/frame_001.png",
+     "assets/sprites/anao/west/frame_002.png",
+     "assets/sprites/anao/west/frame_003.png",
+     "assets/sprites/anao/west/frame_004.png",
+     "assets/sprites/anao/west/frame_005.png"
+    ]
+   }
+  },
+  "ataque": {
+   "dir": "east",
+   "size": 64,
+   "frames": [
+    "assets/sprites/anao/ataque/frame_000.png",
+    "assets/sprites/anao/ataque/frame_001.png",
+    "assets/sprites/anao/ataque/frame_002.png",
+    "assets/sprites/anao/ataque/frame_003.png",
+    "assets/sprites/anao/ataque/frame_004.png",
+    "assets/sprites/anao/ataque/frame_005.png",
+    "assets/sprites/anao/ataque/frame_006.png"
+   ]
+  }
+ },
+ "elfo": {
+  "size": 48,
+  "dirs": {
+   "south": {
+    "idle": "assets/sprites/elfo/south.png",
+    "walk": [
+     "assets/sprites/elfo/south/frame_000.png",
+     "assets/sprites/elfo/south/frame_001.png",
+     "assets/sprites/elfo/south/frame_002.png",
+     "assets/sprites/elfo/south/frame_003.png",
+     "assets/sprites/elfo/south/frame_004.png",
+     "assets/sprites/elfo/south/frame_005.png"
+    ]
+   },
+   "north": {
+    "idle": "assets/sprites/elfo/north.png",
+    "walk": [
+     "assets/sprites/elfo/north/frame_000.png",
+     "assets/sprites/elfo/north/frame_001.png",
+     "assets/sprites/elfo/north/frame_002.png",
+     "assets/sprites/elfo/north/frame_003.png",
+     "assets/sprites/elfo/north/frame_004.png",
+     "assets/sprites/elfo/north/frame_005.png"
+    ]
+   },
+   "east": {
+    "idle": "assets/sprites/elfo/east.png",
+    "walk": [
+     "assets/sprites/elfo/east/frame_000.png",
+     "assets/sprites/elfo/east/frame_001.png",
+     "assets/sprites/elfo/east/frame_002.png",
+     "assets/sprites/elfo/east/frame_003.png",
+     "assets/sprites/elfo/east/frame_004.png",
+     "assets/sprites/elfo/east/frame_005.png"
+    ]
+   },
+   "west": {
+    "idle": "assets/sprites/elfo/west.png",
+    "walk": [
+     "assets/sprites/elfo/west/frame_000.png",
+     "assets/sprites/elfo/west/frame_001.png",
+     "assets/sprites/elfo/west/frame_002.png",
+     "assets/sprites/elfo/west/frame_003.png",
+     "assets/sprites/elfo/west/frame_004.png",
+     "assets/sprites/elfo/west/frame_005.png"
+    ]
+   }
+  },
+  "ataque": {
+   "dir": "east",
+   "size": 68,
+   "frames": [
+    "assets/sprites/elfo/ataque/frame_000.png",
+    "assets/sprites/elfo/ataque/frame_001.png",
+    "assets/sprites/elfo/ataque/frame_002.png",
+    "assets/sprites/elfo/ataque/frame_003.png",
+    "assets/sprites/elfo/ataque/frame_004.png",
+    "assets/sprites/elfo/ataque/frame_005.png",
+    "assets/sprites/elfo/ataque/frame_006.png"
+   ]
+  }
+ },
+ "mago": {
+  "size": 48,
+  "dirs": {
+   "south": {
+    "idle": "assets/sprites/mago/south.png",
+    "walk": [
+     "assets/sprites/mago/south/frame_000.png",
+     "assets/sprites/mago/south/frame_001.png",
+     "assets/sprites/mago/south/frame_002.png",
+     "assets/sprites/mago/south/frame_003.png",
+     "assets/sprites/mago/south/frame_004.png",
+     "assets/sprites/mago/south/frame_005.png"
+    ]
+   },
+   "north": {
+    "idle": "assets/sprites/mago/north.png",
+    "walk": [
+     "assets/sprites/mago/north/frame_000.png",
+     "assets/sprites/mago/north/frame_001.png",
+     "assets/sprites/mago/north/frame_002.png",
+     "assets/sprites/mago/north/frame_003.png",
+     "assets/sprites/mago/north/frame_004.png",
+     "assets/sprites/mago/north/frame_005.png"
+    ]
+   },
+   "east": {
+    "idle": "assets/sprites/mago/east.png",
+    "walk": [
+     "assets/sprites/mago/east/frame_000.png",
+     "assets/sprites/mago/east/frame_001.png",
+     "assets/sprites/mago/east/frame_002.png",
+     "assets/sprites/mago/east/frame_003.png",
+     "assets/sprites/mago/east/frame_004.png",
+     "assets/sprites/mago/east/frame_005.png"
+    ]
+   },
+   "west": {
+    "idle": "assets/sprites/mago/west.png",
+    "walk": [
+     "assets/sprites/mago/west/frame_000.png",
+     "assets/sprites/mago/west/frame_001.png",
+     "assets/sprites/mago/west/frame_002.png",
+     "assets/sprites/mago/west/frame_003.png",
+     "assets/sprites/mago/west/frame_004.png",
+     "assets/sprites/mago/west/frame_005.png"
+    ]
+   }
+  },
+  "ataque": {
+   "dir": "east",
+   "size": 64,
+   "frames": [
+    "assets/sprites/mago/ataque/frame_000.png",
+    "assets/sprites/mago/ataque/frame_001.png",
+    "assets/sprites/mago/ataque/frame_002.png",
+    "assets/sprites/mago/ataque/frame_003.png",
+    "assets/sprites/mago/ataque/frame_004.png",
+    "assets/sprites/mago/ataque/frame_005.png",
+    "assets/sprites/mago/ataque/frame_006.png"
+   ]
+  }
+ },
+ "rei": {
+  "size": 48,
+  "dirs": {
+   "south": {
+    "idle": "assets/sprites/rei/south.png",
+    "walk": [
+     "assets/sprites/rei/south/frame_000.png",
+     "assets/sprites/rei/south/frame_001.png",
+     "assets/sprites/rei/south/frame_002.png",
+     "assets/sprites/rei/south/frame_003.png",
+     "assets/sprites/rei/south/frame_004.png",
+     "assets/sprites/rei/south/frame_005.png"
+    ]
+   },
+   "north": {
+    "idle": "assets/sprites/rei/north.png",
+    "walk": [
+     "assets/sprites/rei/north/frame_000.png",
+     "assets/sprites/rei/north/frame_001.png",
+     "assets/sprites/rei/north/frame_002.png",
+     "assets/sprites/rei/north/frame_003.png",
+     "assets/sprites/rei/north/frame_004.png",
+     "assets/sprites/rei/north/frame_005.png"
+    ]
+   },
+   "east": {
+    "idle": "assets/sprites/rei/east.png",
+    "walk": [
+     "assets/sprites/rei/east/frame_000.png",
+     "assets/sprites/rei/east/frame_001.png",
+     "assets/sprites/rei/east/frame_002.png",
+     "assets/sprites/rei/east/frame_003.png",
+     "assets/sprites/rei/east/frame_004.png",
+     "assets/sprites/rei/east/frame_005.png"
+    ]
+   },
+   "west": {
+    "idle": "assets/sprites/rei/west.png",
+    "walk": [
+     "assets/sprites/rei/west/frame_000.png",
+     "assets/sprites/rei/west/frame_001.png",
+     "assets/sprites/rei/west/frame_002.png",
+     "assets/sprites/rei/west/frame_003.png",
+     "assets/sprites/rei/west/frame_004.png",
+     "assets/sprites/rei/west/frame_005.png"
+    ]
+   }
+  }
+ },
+ "oraculo": {
+  "size": 48,
+  "dirs": {
+   "south": {
+    "idle": "assets/sprites/oraculo/south.png",
+    "walk": [
+     "assets/sprites/oraculo/south/frame_000.png",
+     "assets/sprites/oraculo/south/frame_001.png",
+     "assets/sprites/oraculo/south/frame_002.png",
+     "assets/sprites/oraculo/south/frame_003.png",
+     "assets/sprites/oraculo/south/frame_004.png",
+     "assets/sprites/oraculo/south/frame_005.png"
+    ]
+   },
+   "north": {
+    "idle": "assets/sprites/oraculo/north.png",
+    "walk": [
+     "assets/sprites/oraculo/north/frame_000.png",
+     "assets/sprites/oraculo/north/frame_001.png",
+     "assets/sprites/oraculo/north/frame_002.png",
+     "assets/sprites/oraculo/north/frame_003.png",
+     "assets/sprites/oraculo/north/frame_004.png",
+     "assets/sprites/oraculo/north/frame_005.png"
+    ]
+   },
+   "east": {
+    "idle": "assets/sprites/oraculo/east.png",
+    "walk": [
+     "assets/sprites/oraculo/east/frame_000.png",
+     "assets/sprites/oraculo/east/frame_001.png",
+     "assets/sprites/oraculo/east/frame_002.png",
+     "assets/sprites/oraculo/east/frame_003.png",
+     "assets/sprites/oraculo/east/frame_004.png",
+     "assets/sprites/oraculo/east/frame_005.png"
+    ]
+   },
+   "west": {
+    "idle": "assets/sprites/oraculo/west.png",
+    "walk": [
+     "assets/sprites/oraculo/west/frame_000.png",
+     "assets/sprites/oraculo/west/frame_001.png",
+     "assets/sprites/oraculo/west/frame_002.png",
+     "assets/sprites/oraculo/west/frame_003.png",
+     "assets/sprites/oraculo/west/frame_004.png",
+     "assets/sprites/oraculo/west/frame_005.png"
+    ]
+   }
+  }
+ },
+ "mob_esqueleto": {
+  "size": 48,
+  "dirs": {
+   "west": {
+    "idle": "assets/sprites/mob_esqueleto/west.png",
+    "walk": []
+   },
+   "east": {
+    "idle": "assets/sprites/mob_esqueleto/east.png",
+    "walk": []
+   },
+   "south": {
+    "idle": "assets/sprites/mob_esqueleto/south.png",
+    "walk": []
+   }
+  },
+  "ataque": {
+   "dir": "west",
+   "size": 64,
+   "frames": [
+    "assets/sprites/mob_esqueleto/ataque/frame_000.png",
+    "assets/sprites/mob_esqueleto/ataque/frame_001.png",
+    "assets/sprites/mob_esqueleto/ataque/frame_002.png",
+    "assets/sprites/mob_esqueleto/ataque/frame_003.png",
+    "assets/sprites/mob_esqueleto/ataque/frame_004.png",
+    "assets/sprites/mob_esqueleto/ataque/frame_005.png",
+    "assets/sprites/mob_esqueleto/ataque/frame_006.png"
+   ]
+  }
+ },
+ "mob_goblin": {
+  "size": 48,
+  "dirs": {
+   "west": {
+    "idle": "assets/sprites/mob_goblin/west.png",
+    "walk": []
+   },
+   "east": {
+    "idle": "assets/sprites/mob_goblin/east.png",
+    "walk": []
+   },
+   "south": {
+    "idle": "assets/sprites/mob_goblin/south.png",
+    "walk": []
+   }
+  },
+  "ataque": {
+   "dir": "west",
+   "size": 68,
+   "frames": [
+    "assets/sprites/mob_goblin/ataque/frame_000.png",
+    "assets/sprites/mob_goblin/ataque/frame_001.png",
+    "assets/sprites/mob_goblin/ataque/frame_002.png",
+    "assets/sprites/mob_goblin/ataque/frame_003.png",
+    "assets/sprites/mob_goblin/ataque/frame_004.png",
+    "assets/sprites/mob_goblin/ataque/frame_005.png",
+    "assets/sprites/mob_goblin/ataque/frame_006.png"
+   ]
+  }
+ },
+ "mob_orc": {
+  "size": 48,
+  "dirs": {
+   "west": {
+    "idle": "assets/sprites/mob_orc/west.png",
+    "walk": []
+   },
+   "east": {
+    "idle": "assets/sprites/mob_orc/east.png",
+    "walk": []
+   },
+   "south": {
+    "idle": "assets/sprites/mob_orc/south.png",
+    "walk": []
+   }
+  },
+  "ataque": {
+   "dir": "west",
+   "size": 64,
+   "frames": [
+    "assets/sprites/mob_orc/ataque/frame_000.png",
+    "assets/sprites/mob_orc/ataque/frame_001.png",
+    "assets/sprites/mob_orc/ataque/frame_002.png",
+    "assets/sprites/mob_orc/ataque/frame_003.png",
+    "assets/sprites/mob_orc/ataque/frame_004.png",
+    "assets/sprites/mob_orc/ataque/frame_005.png",
+    "assets/sprites/mob_orc/ataque/frame_006.png"
+   ]
+  }
+ },
+ "mob_zumbi": {
+  "size": 48,
+  "dirs": {
+   "west": {
+    "idle": "assets/sprites/mob_zumbi/west.png",
+    "walk": []
+   },
+   "east": {
+    "idle": "assets/sprites/mob_zumbi/east.png",
+    "walk": []
+   },
+   "south": {
+    "idle": "assets/sprites/mob_zumbi/south.png",
+    "walk": []
+   }
+  },
+  "ataque": {
+   "dir": "west",
+   "size": 68,
+   "frames": [
+    "assets/sprites/mob_zumbi/ataque/frame_000.png",
+    "assets/sprites/mob_zumbi/ataque/frame_001.png",
+    "assets/sprites/mob_zumbi/ataque/frame_002.png",
+    "assets/sprites/mob_zumbi/ataque/frame_003.png",
+    "assets/sprites/mob_zumbi/ataque/frame_004.png",
+    "assets/sprites/mob_zumbi/ataque/frame_005.png",
+    "assets/sprites/mob_zumbi/ataque/frame_006.png"
+   ]
+  }
+ }
+}

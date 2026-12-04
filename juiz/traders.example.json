@@ -1,0 +1,48 @@
+{
+  "inicio_competicao": "2026-11-23",
+  "capital_inicial": 1000,
+  "traders": [
+    {
+      "id": "conservador",
+      "nome": "Conservador",
+      "emoji": "🛡️",
+      "url": "http://127.0.0.1:8081",
+      "perfil": "Day trade · BTC/ETH/BNB · compra e venda (sem venda na Lateral) · portão de clima · stop 0,8% / alvo 3,5% · meta do dia +0,5% / stop do dia -1%",
+      "queda_max_permitida": 15,
+      "servico": "conservador",
+      "config_bot": "dt-conservador.json",
+      "meta_dia": 0.5,
+      "stop_dia": 1,
+      "alvo": 3.52,
+      "stop": 0.8
+    },
+    {
+      "id": "moderado",
+      "nome": "Moderado",
+      "emoji": "⚖️",
+      "url": "http://127.0.0.1:8082",
+      "perfil": "Day trade · 5 pares · compra e venda · stop 0,7% / alvo 4,1% · meta do dia +1% / stop do dia -2%",
+      "queda_max_permitida": 25,
+      "meta_dia": 1,
+      "stop_dia": 2,
+      "alvo": 4.06,
+      "stop": 0.7,
+      "servico": "moderado",
+      "config_bot": "dt-moderado.json"
+    },
+    {
+      "id": "agressivo",
+      "nome": "Agressivo",
+      "emoji": "🔥",
+      "url": "http://127.0.0.1:8083",
+      "perfil": "Day trade · 10 pares · compra e venda · stop 1,1% / alvo 4,5% · meta do dia +2% / stop do dia -4% · portão de clima (fica fora no Caos)",
+      "queda_max_permitida": 40,
+      "meta_dia": 2,
+      "stop_dia": 4,
+      "alvo": 4.51,
+      "stop": 1.1,
+      "servico": "agressivo",
+      "config_bot": "dt-agressivo.json"
+    }
+  ]
+}

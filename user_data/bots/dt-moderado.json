@@ -1,0 +1,2 @@
+{"max_open_trades": 3, "tradable_balance_ratio": 0.99,
+ "exchange": {"pair_whitelist": ["BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "BNB/USDT:USDT", "XRP/USDT:USDT"]}}

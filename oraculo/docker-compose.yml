@@ -1,0 +1,18 @@
+services:
+  oraculo:
+    build: .
+    image: oraculo:1.0
+    container_name: oraculo
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: America/Sao_Paulo
+      CLAUDE_MODEL: claude-haiku-5-5
+      USAGE_LOG: /usage/oraculo.csv
+      HORA_BOLETIM: "8"
+    ports:
+      - "3027:8000"
+    volumes:
+      - ./dados:/data
+      - ./dados:/usage

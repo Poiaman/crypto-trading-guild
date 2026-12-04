@@ -1,0 +1,6 @@
+[Unit]
+Description=Juiz: fechamento do dia no WhatsApp
+[Service]
+EnvironmentFile=-/opt/crypto-bot/juiz/.env
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/crypto-bot/juiz/juiz.py --resumo

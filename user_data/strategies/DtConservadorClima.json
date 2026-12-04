@@ -1,0 +1,18 @@
+{
+  "strategy_name": "DtConservadorClima",
+  "params": {
+    "buy": {
+      "ema_l": 48,
+      "ema_r": 5,
+      "rsi_max": 61,
+      "rsi_min": 57,
+      "tend_ema": 100,
+      "usa_volume": false
+    },
+    "sell": {
+      "horas_max": 16,
+      "rr": 4.4,
+      "stop": 0.008
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "strategy_name": "DtModerado",
+ "params": {
+  "buy": {
+   "ema_l": 53,
+   "ema_r": 7,
+   "rsi_max": 60,
+   "rsi_min": 57,
+   "tend_ema": 61,
+   "usa_volume": true
+  },
+  "sell": {
+   "horas_max": 24,
+   "rr": 5.8,
+   "stop": 0.007
+  }
+ }
+}

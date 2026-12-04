@@ -1,0 +1,18 @@
+{
+  "strategy_name": "DtAgressivoClima",
+  "params": {
+    "buy": {
+      "ema_l": 56,
+      "ema_r": 11,
+      "rsi_max": 60,
+      "rsi_min": 56,
+      "tend_ema": 97,
+      "usa_volume": true
+    },
+    "sell": {
+      "horas_max": 23,
+      "rr": 4.1,
+      "stop": 0.011
+    }
+  }
+}
